@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>地学数据三维可视化系统</title>
+    <link rel="stylesheet" href="./style.css">
+    
+    <!-- Three.js核心库 -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+    <!-- 轨道控制器 -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.min.js"></script>
+</head>
+<body>
+    <div id="header">
+        <h1>🌍 地学数据三维可视化系统</h1>
+        
+        <!-- 系统控制面板 -->
+        <div class="controls">
+            <!-- 基础控制 -->
+            <div class="control-group">
+                <h3>基础控制</h3>
+                <button id="resetView">重置视图</button>
+                <button id="toggleAxes">切换坐标轴</button>
+                <button id="toggleGrid">切换网格</button>
+            </div>
+            
+            <!-- 曲面可视化 -->
+            <div class="control-group">
+                <h3>曲面可视化</h3>
+                <button id="loadSurface">加载示例曲面</button>
+                <button id="clearSurface">清除曲面</button>
+            </div>
+            
+            <!-- DEM地形 -->
+            <div class="control-group">
+                <h3>DEM地形</h3>
+                <button id="loadDEM">加载DEM地形</button>
+                <select id="terrainType">
+                    <option value="mountain">山脉</option>
+                    <option value="valley">山谷</option>
+                    <option value="hills">丘陵</option>
+                    <option value="crater">陨石坑</option>
+                    <option value="random">随机</option>
+                </select>
+                <button id="generateTerrain">生成地形</button>
+                
+                <div class="terrain-controls">
+                    <label>高度缩放:
+                        <input type="range" id="heightScale" min="1" max="50" value="20">
+                        <span id="heightValue">20</span>
+                    </label>
+                    <button id="addContour">等高线</button>
+                    <button id="toggleWireframe">线框</button>
+                </div>
+            </div>
+            
+            <!-- SEGY数据 -->
+            <div class="control-group">
+                <h3>SEGY地震数据</h3>
+                <button id="loadSEGY2D">加载SEGY 2D</button>
+                <button id="loadSEGY3D">加载SEGY 3D</button>
+                
+                <div class="segy-controls">
+                    <label>显示模式:
+                        <select id="segyVizMode">
+                            <option value="mesh">网格</option>
+                            <option value="points">点云</option>
+                            <option value="texture">纹理</option>
+                        </select>
+                    </label>
+                    <button id="clearSEGY">清除SEGY</button>
+                </div>
+            </div>
+            
+            <!-- 颜色映射 -->
+            <div class="control-group">
+                <h3>颜色映射</h3>
+                <select id="colormap">
+                    <option value="terrain">地形色</option>
+                    <option value="viridis">Viridis</option>
+                    <option value="jet">Jet</option>
+                    <option value="hot">Hot</option>
+                    <option value="cool">Cool</option>
+                </select>
+                <button id="updateColors">更新颜色</button>
+            </div>
+        </div>
+        
+        <!-- 系统状态 -->
+        <div id="status">系统就绪，等待操作...</div>
+    </div>
+
+    <!-- 三维可视化容器 -->
+    <div id="container">
+        <div id="webgl-container"></div>
+    </div>
+
+    <!-- 性能监控面板（自动创建） -->
+    <div id="performance-monitor"></div>
+    
+    <!-- 调试面板（自动创建） -->
+    <div id="debug-panel"></div>
+
+    <!-- 加载主程序 -->
+    <script src="./main.js"></script>
+    
+    <!-- 初始化检查 -->
+    <script>
+        // 检查Three.js是否加载成功
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof THREE === 'undefined') {
+                document.getElementById('status').textContent = '错误：Three.js加载失败！请检查网络连接。';
+                document.getElementById('status').style.color = '#ff6b6b';
+            } else {
+                console.log('✅ Three.js加载成功，版本:', THREE.REVISION);
+            }
+        });
+    </script>
+</body>
+</html>
